@@ -1,0 +1,28 @@
+import streamlit as st
+from deep_translator import GoogleTranslator
+
+st.title("🌍 Language Translator")
+
+text = st.text_area("Enter Text")
+
+languages = {
+    "English": "en",
+    "Hindi": "hi",
+    "French": "fr",
+    "Spanish": "es",
+    "German": "de",
+    "Japanese": "ja"
+}
+
+source = st.selectbox("Source Language", languages.keys())
+target = st.selectbox("Target Language", languages.keys())
+
+if st.button("Translate"):
+    if text.strip():
+        translated = GoogleTranslator(
+            source=languages[source],
+            target=languages[target]
+        ).translate(text)
+
+        st.success("Translated Text")
+        st.write(translated)
